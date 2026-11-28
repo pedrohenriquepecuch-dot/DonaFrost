@@ -1,0 +1,77 @@
+.site-header {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-color);
+}
+
+.logo {
+  display: inline-flex;
+}
+
+.logo img {
+  width: 9.5rem;
+  height: auto;
+}
+
+.reverse-color {
+  color: var(--primary-color);
+}
+
+.reverse-color:hover {
+  color: var(--second-text-color);
+}
+
+.ml-lg {
+  margin-right: 2.875rem;
+}
+
+/* ===== Menu mobile ===== */
+.mobile-menu {
+  display: initial;
+  z-index: 3;
+}
+
+.mobile-menu-content {
+  position: fixed;
+  display: flex;
+  inset: 0;
+  padding-top: 2.25rem;
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg-color);
+  z-index: 10;
+}
+
+.mobile-menu-content > .container {
+  align-items: flex-start;
+}
+
+.mobile-menu-content ul {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  min-height: 80vh;
+}
+
+.mobile-menu-content a {
+  font-size: var(--fs-lg);
+}
+
+/* ===== Desktop ===== */
+@media (width >= 1280px) {
+  .site-header {
+    background: transparent;
+  }
+
+  .logo img {
+    width: 11rem;
+  }
+
+  .mobile-menu,
+  .mobile-menu-content {
+    display: none;
+  }
+}

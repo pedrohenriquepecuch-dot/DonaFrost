@@ -1,0 +1,47 @@
+.btn-primary,
+.btn-secondary {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-sm);
+  padding-block: 0.825rem;
+  padding-inline: 1.5rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: var(--light-text-color);
+  border: solid transparent 0.15rem;
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary-color);
+  border: solid var(--primary-color) 0.15rem;
+}
+
+.btn-secondary:hover {
+  background: var(--primary-color);
+  color: var(--light-text-color);
+  border-color: transparent;
+}
+
+/* Botão desabilitado (ex.: enquanto o e-mail está sendo enviado) */
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}

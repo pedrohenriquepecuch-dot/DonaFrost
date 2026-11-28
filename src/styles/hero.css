@@ -1,0 +1,102 @@
+/* ===== Hero (mobile primeiro) ===== */
+#hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--light-gray);
+  border-top: 0.125rem solid #e4e4e4;
+  min-height: min(calc(100vh - 4.5rem), 46rem);
+  display: flex;
+}
+
+/* Retângulos decorativos do Figma */
+.hero-shape {
+  position: absolute;
+  background: var(--secondary-color);
+}
+
+/* Retângulo grande (direita) */
+.hero-shape-big {
+  top: 0;
+  right: 0;
+  width: 70%;
+  height: 48%;
+  border-bottom-left-radius: 2rem;
+}
+
+/* Retângulo pequeno (canto superior esquerdo) — só desktop */
+.hero-shape-small {
+  display: none;
+}
+
+#hero p {
+  color: var(--second-text-color);
+}
+
+#hero .content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  padding-bottom: 3.5rem;
+  text-align: center;
+  gap: 1.75rem;
+}
+
+#hero .content > div {
+  width: fit-content;
+  align-self: center;
+}
+
+/* ===== Desktop ===== */
+@media (width >= 1280px) {
+  #hero {
+    background: var(--bg-color);
+    border-top: none;
+    overflow: visible;
+    min-height: 44rem;
+    align-items: center;
+  }
+
+  /* No desktop os retângulos sobem para trás do menu (que fica transparente) */
+  .hero-shape-big {
+    top: -5.5rem;
+    width: 42%;
+    height: calc(100% + 0.5rem);
+    border-bottom-left-radius: 2.5rem;
+  }
+
+  .hero-shape-small {
+    display: block;
+    top: -5.5rem;
+    left: 0;
+    width: 7.75%;
+    height: 11rem;
+    border-bottom-right-radius: 3.5rem;
+  }
+
+  #hero .content {
+    margin-top: 0;
+    padding-bottom: 3rem;
+    gap: 2.5rem;
+  }
+
+  #hero .content h1 {
+    max-width: 46rem;
+    align-self: center;
+  }
+
+  #hero .content p {
+    width: 60%;
+    align-self: center;
+  }
+
+  #hero .content p:first-of-type {
+    color: var(--primary-color);
+    font-weight: var(--fw-bold);
+  }
+
+  #hero .content > div button {
+    min-width: 10.625rem;
+  }
+}

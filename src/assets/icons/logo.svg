@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="44" viewBox="0 0 200 44">
+  <g transform="translate(22 22)" stroke="#9A4DED" stroke-width="2.6" stroke-linecap="round" fill="none">
+    <g id="b"><line x1="0" y1="-17" x2="0" y2="17"/><polyline points="-5 -13 0 -9 5 -13"/><polyline points="-5 13 0 9 5 13"/></g>
+    <use href="#b" transform="rotate(60)"/>
+    <use href="#b" transform="rotate(120)"/>
+  </g>
+  <text x="48" y="30" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-size="23" font-weight="800" fill="#252B42" letter-spacing="-0.8">Dona<tspan fill="#9A4DED">Frost</tspan></text>
+</svg>
