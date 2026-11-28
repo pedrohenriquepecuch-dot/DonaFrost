@@ -1,121 +1,118 @@
 # DonaFrost — Landing Page
 
-Landing page da DonaFrost (comida caseira congelada) feita em **React + Vite + TypeScript**, seguindo os guias e o layout do Figma da disciplina de Desenvolvimento Web (2º bimestre).
-O formulário de contato dispara e-mail por uma **Netlify Function** (`netlify/functions/send-email.ts`) usando **Nodemailer** + SMTP do Gmail.
+Landing page da **DonaFrost**, uma marca fictícia de comida caseira congelada e saudável, entregue em casa.
+O projeto foi desenvolvido na disciplina de Desenvolvimento Web (2º bimestre) a partir do layout do Figma e dos guias da disciplina.
 
-## O que tem no projeto
+O formulário de contato envia e-mails de verdade através de uma **Netlify Function**.
 
-| Seção | Onde está |
+## Tecnologias
+
+- **React 19** + **TypeScript**
+- **Vite** (build e servidor de desenvolvimento)
+- **CSS puro** com variáveis, CSS nesting e media queries (sem frameworks de estilo)
+- **Netlify Functions** + **Nodemailer** (envio de e-mail via SMTP)
+- **Netlify** (hospedagem e deploy contínuo a partir do GitHub)
+
+## Seções da página
+
+| Seção | Descrição |
 | --- | --- |
-| Header + menu mobile (useState + useEffect) | `src/components/Header.tsx` |
-| Botão reutilizável | `src/components/Button.tsx` |
-| Hero, Soluções, Depoimentos, Planos | `src/pages/Home.tsx` |
-| **Desafio Parte 4** — componente `Card` | `src/components/Card.tsx` |
-| **Desafio Parte 4** — nome da aplicação e favicon | `index.html` (título "DonaFrost") e `public/favicon.svg` |
-| **Desafio Parte 5** — componente `TestimonialCard` (texto, foto e nº de estrelas por props) | `src/components/TestimonialCard.tsx` |
-| Contato (formulário + fetch) | `src/components/Contact.tsx` e `src/services/sendContactEmail.ts` |
-| Footer | `src/components/Footer.tsx` |
-| Função de e-mail | `netlify/functions/send-email.ts` |
-| Configuração da Netlify | `netlify.toml` |
-| Estilos (um CSS por seção) | `src/styles/` |
+| Header | Logo, navegação por âncoras e menu mobile em tela cheia (com trava de rolagem enquanto está aberto) |
+| Hero | Chamada principal com botões que levam às seções de planos e soluções |
+| Soluções | Três cartões com os diferenciais da DonaFrost |
+| Depoimentos | Carrossel infinito em CSS (pausa ao passar o mouse e respeita `prefers-reduced-motion`) |
+| Planos | Cartões Básico, Premium (destacado) e Empresarial |
+| Contato | Formulário que dispara e-mail pela Netlify Function, com feedback de envio, sucesso e erro |
+| Footer | Logo, redes sociais, colunas de links e copyright |
 
-Responsividade: mobile primeiro, com o layout de desktop a partir de 1280px (`@media (width >= 1280px)`), igual aos guias.
+O layout é **mobile first**: a versão de desktop entra a partir de `1280px` (`@media (width >= 1280px)`). No celular o footer muda para o fundo roxo e as colunas ficam empilhadas, como no Figma.
 
----
+## Componentes
 
-## 1. Rodar no seu computador
+| Componente | Responsabilidade |
+| --- | --- |
+| `Header` | Navegação e menu mobile (`useState` + `useEffect`) |
+| `Button` | Botão reutilizável (primário/secundário, `type`, `disabled`, ícone) |
+| `Card` | Cartão da seção Soluções — ícone, título e texto via props |
+| `TestimonialCard` | Cartão de depoimento — foto, texto, nome, cargo e quantidade de estrelas (0 a 5) via props |
+| `Contact` | Formulário de contato com estados de envio |
+| `Footer` | Rodapé montado a partir de listas de links |
 
-Precisa do **Node.js 22** ou mais novo.
+### Desafios dos guias
+
+- **Parte Quatro:** componente `Card` (`src/components/Card.tsx`), nome da aplicação ("DonaFrost" no título da aba) e favicon próprio (`public/favicon.svg`).
+- **Parte Cinco:** componente `TestimonialCard` (`src/components/TestimonialCard.tsx`), com texto, imagem de perfil e quantidade de estrelas recebidos como parâmetros.
+
+## Envio de e-mail (Netlify Function)
+
+O formulário faz um `POST` para `/api/send-email`. O `netlify.toml` redireciona `/api/*` para `/.netlify/functions/*`, onde roda a função `netlify/functions/send-email.ts`.
+
+A função:
+
+- responde `204` ao preflight `OPTIONS` e `405` para qualquer método que não seja `POST`;
+- valida o corpo da requisição: JSON inválido (`400`), campos vazios ou e-mail em formato inválido (`422`);
+- escapa o HTML da mensagem antes de montar o e-mail;
+- ignora envios em que o campo "isca" (honeypot), invisível para pessoas, venha preenchido — proteção simples contra robôs de spam;
+- envia o e-mail com o Nodemailer (`200`) ou retorna `500` se o servidor SMTP falhar, sem expor detalhes do erro.
+
+As credenciais SMTP **nunca** ficam no código: são lidas de variáveis de ambiente.
+
+| Variável | Descrição |
+| --- | --- |
+| `SMTP_HOST` | Servidor SMTP (ex.: `smtp.gmail.com`) |
+| `SMTP_PORT` | Porta SMTP (`587` com STARTTLS) |
+| `SMTP_SECURE` | `true` para SSL direto (porta 465), `false` para STARTTLS |
+| `SMTP_USER` | Conta que envia os e-mails |
+| `SMTP_PASS` | Senha da conta (no Gmail, uma Senha de App) |
+| `CONTACT_EMAIL` | Endereço que recebe as mensagens do formulário |
+| `ALLOWED_ORIGIN` | URL do site, usada no cabeçalho de CORS |
+
+## Rodando localmente
+
+Requisito: **Node.js 22** ou mais recente.
 
 ```bash
+git clone https://github.com/pedrohenriquepecuch-dot/DonaFrost.git
+cd DonaFrost
 npm install
-npm run dev          # só o site (o formulário não envia e-mail aqui)
 ```
 
-Para testar **com o envio de e-mail**, crie o arquivo `.env` (passo 2) e rode:
+Somente o front-end (o formulário não envia e-mail neste modo):
+
+```bash
+npm run dev
+```
+
+Front-end + Netlify Function: crie um arquivo `.env` na raiz com as variáveis da tabela acima e rode:
 
 ```bash
 npx netlify dev
 ```
 
-Abra **http://localhost:8888** e envie o formulário. O e-mail chega no endereço que estiver em `CONTACT_EMAIL`.
+O site fica disponível em `http://localhost:8888`.
 
----
+## Estrutura de pastas
 
-## 2. Senha de App do Gmail (para o SMTP)
-
-O Gmail não aceita a senha normal da conta. É preciso gerar uma **Senha de App**:
-
-1. Acesse **myaccount.google.com → Segurança** e ative a **Verificação em duas etapas** (se ainda não estiver ativa).
-2. Acesse **myaccount.google.com/apppasswords**, dê um nome (ex.: `DonaFrost`) e clique em **Criar**.
-3. Copie a senha de 16 letras (ela só aparece uma vez).
-
-Copie o `.env.example` para `.env` e preencha:
-
-```env
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_SECURE=false
-SMTP_USER=seu-email@gmail.com
-SMTP_PASS=a-senha-de-app-sem-espacos
-CONTACT_EMAIL=seu-email@gmail.com
-ALLOWED_ORIGIN=
+```
+├── netlify/
+│   └── functions/
+│       └── send-email.ts     # função de envio de e-mail
+├── public/
+│   └── favicon.svg
+├── src/
+│   ├── assets/               # ícones e imagens (SVG)
+│   ├── components/           # Header, Button, Card, TestimonialCard, Contact, Footer...
+│   ├── pages/
+│   │   └── Home.tsx          # monta a página com todas as seções
+│   ├── services/
+│   │   └── sendContactEmail.ts   # chamada fetch para a função
+│   ├── styles/               # um arquivo CSS por seção + variáveis e utilitários
+│   ├── utils/
+│   └── main.tsx
+├── netlify.toml              # build, pasta das functions e redirect /api/*
+└── tsconfig.functions.json   # configuração TypeScript das functions
 ```
 
-> ⚠️ O `.env` **nunca** vai para o GitHub (já está no `.gitignore`).
+## Deploy
 
----
-
-## 3. Subir para o GitHub
-
-Crie um repositório **vazio** no GitHub (ex.: `dona-frost`) e, dentro da pasta do projeto:
-
-```bash
-git init
-git add .
-git commit -m "Landing page DonaFrost com contato, footer e Netlify Functions"
-git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/dona-frost.git
-git push -u origin main
-```
-
-> Se preferir colocar o projeto dentro de outro repositório (numa subpasta), adicione no `netlify.toml`, dentro de `[build]`, a linha `base = "caminho/da/pasta"`.
-
----
-
-## 4. Publicar na Netlify
-
-1. Entre em **app.netlify.com** com a conta do GitHub.
-2. **Add new project → Import an existing project → GitHub** e escolha o repositório.
-3. As configurações de build vêm do `netlify.toml` (não precisa mudar nada). Escolha o nome do site e clique em **Deploy**.
-4. Vá em **Project configuration → Environment variables** e cadastre as mesmas variáveis do `.env`:
-   - `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`
-   - `CONTACT_EMAIL` = **o SEU e-mail** (por enquanto!)
-   - `ALLOWED_ORIGIN` = a URL do site (ex.: `https://dona-frost.netlify.app`)
-5. Em **Deploys → Trigger deploy → Deploy site** (variável nova só vale depois de um novo deploy).
-6. Abra o site publicado, envie o formulário e confira se o e-mail chegou na **sua** caixa.
-
----
-
-## 5. Entrega (cuidado com o e-mail do professor!)
-
-O professor desconta **0,5** para cada e-mail de teste que chegar na caixa dele. Por isso:
-
-1. Faça **todos os testes** com `CONTACT_EMAIL` apontando para o seu e-mail.
-2. Quando estiver tudo certo, troque **só na Netlify** a variável `CONTACT_EMAIL` para `sandro.ramos@prof.unipar.br`.
-3. Faça **Trigger deploy** de novo.
-4. **Não envie mais nenhum teste** pelo formulário depois disso.
-5. Entregue o link do site na Netlify e o link do repositório no GitHub.
-
----
-
-## Como a função de e-mail funciona (resumo)
-
-1. O formulário (`Contact.tsx`) faz `fetch("/api/send-email", { method: "POST", body: JSON })`.
-2. O `netlify.toml` redireciona `/api/*` para `/.netlify/functions/*`.
-3. A função `send-email.ts`:
-   - responde `204` ao preflight `OPTIONS` e `405` para métodos que não são `POST`;
-   - valida o JSON (`400`), campos obrigatórios e formato do e-mail (`422`);
-   - ignora envios com o campo "isca" (honeypot) preenchido, que só robôs de spam preenchem;
-   - envia o e-mail com o Nodemailer usando as variáveis de ambiente (`200`) ou devolve `500` se o SMTP falhar.
-4. O formulário mostra "Enviando...", depois a mensagem de sucesso ou de erro.
+O deploy é feito pela Netlify a partir da branch `main` do GitHub. As configurações de build (`npm run build`, pasta `dist`, pasta das functions e redirect) estão no `netlify.toml`. As variáveis de ambiente ficam cadastradas no painel da Netlify.
