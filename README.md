@@ -1,6 +1,6 @@
 # DonaFrost — Landing Page
 https://donafrost-pxhx.netlify.app/
--+
+
 Landing page da **DonaFrost**, uma marca fictícia de comida caseira congelada e saudável, entregue em casa.
 O projeto foi desenvolvido na disciplina de Desenvolvimento Web (2º bimestre) a partir do layout do Figma e dos guias da disciplina.
 
